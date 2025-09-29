@@ -1,0 +1,8 @@
+services:
+  rtmp:
+    image: tiangolo/nginx-rtmp
+    restart: always
+    ports:
+      - 1935:1935
+  mgmt:
+    build: ../packages/management

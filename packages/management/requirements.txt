@@ -1,0 +1,17 @@
+## python3.11
+openai-whisper
+deepl
+torch 
+torchvision 
+ffmpeg-python
+srt
+argostranslate
+faster_whisper
+whisper
+srt
+nltk
+python-multipart
+spacy
+black
+uvicorn
+fastapi
