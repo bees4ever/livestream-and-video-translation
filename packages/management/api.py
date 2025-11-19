@@ -19,7 +19,7 @@ from pathlib import Path
 import re
 import argostranslate
 from starlette.responses import FileResponse, StreamingResponse
-
+import tqdm
 from av_tools import write_text_file
 
 from setup import setup_local_models
@@ -272,7 +272,7 @@ def translate(translation: TranslationTextsModel):
     translator = argostranslate.translate.get_translation_from_codes(from_code, to_code)
 
     translatedText = []
-    for text in translation.texts:
+    for text in tqdm.tqdm(translation.texts):
         translatedText.append(translator.hypotheses(text, num_hypotheses=1)[0].value)
     return {
         "from_code": from_code,

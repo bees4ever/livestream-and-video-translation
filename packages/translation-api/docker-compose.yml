@@ -1,0 +1,15 @@
+
+services:
+  argostranslate:
+    platform: linux/amd64
+    image: bees4ever/argos-translation-api
+    build: .
+    restart: always
+    volumes:
+      - ./argos_models:/app/models
+      - ./packages:/packages
+    environment:
+      - ARGOS_PACKAGES_DIR=/packages
+
+    ports:
+      - 15000:5000
